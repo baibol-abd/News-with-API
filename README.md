@@ -2,7 +2,7 @@
 
 Современный одностраничный новостной агрегатор с тёмной/светлой темой, поиском, фильтрацией по категориям, закладками и интеграцией с NewsAPI.
 
-🔗 **Презентация проекта:** [Google Slides](https://docs.google.com/presentation/d/1Q2EJZWDB3-eHYgVpRoa2o20gKNWFtVD3/edit?usp=sharing&ouid=102348738393619815653&rtpof=true&sd=true)
+🔗 **Презентация проекта:** [Google Slides](https://docs.google.com/presentation/d/1CZaOLRMibib0ljfG8fn6ClH47V9jHLUBF3hSTR17Pls/edit?usp=sharing)
 🔗 **Макет FIGMA:** [FIGMA](https://www.figma.com/design/GJ6hdxZbJdBg2X1K5fqCXE/NEWS?node-id=0-1&t=fF7ggF8nDcWrDsez-1)
 
 ---
