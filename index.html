@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pulse — Новостной агрегатор</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ШАПКА -->
+    <header>
+        <div class="container header-inner">
+            <a href="#" class="logo">
+                <div class="logo-icon">~</div>
+                Pulse
+            </a>
+            <div class="header-controls">
+                <button class="icon-btn" id="theme-toggle" title="Сменить тему">☀️</button>
+                <button class="icon-btn" id="settings-btn" title="Настройки API">⚙️</button>
+                <button class="btn btn-primary">Войти</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- ГЕРОЙ-СЕКЦИЯ -->
+        <section class="hero">
+            <div class="hero-content">
+                <div class="hero-badge"><span class="dot"></span> НОВОСТНОЙ АГРЕГАТОР</div>
+                <h1>Будь в курсе<br>событий</h1>
+                <p>Главное о технологиях, дизайне и бизнесе — в одной ленте.</p>
+                
+                <div class="search-wrapper">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" id="search-input" placeholder="Поиск по новостям">
+                </div>
+                
+                <div class="trends">
+                    <span>В тренде:</span>
+                    <button class="chip" onclick="setSearch('Технологии')">Технологии</button>
+                    <button class="chip" onclick="setSearch('Дизайн')">Дизайн</button>
+                    <button class="chip" onclick="setSearch('Бизнес')">Бизнес</button>
+                </div>
+            </div>
+            <div class="hero-graphic">
+                <div class="graphic-header">
+                    <span class="dot" style="background:#fff;"></span> PULSE / NEWS SIGNAL
+                </div>
+                <div class="graphic-wave">
+                    <svg viewBox="0 0 300 150" preserveAspectRatio="none">
+                        <path d="M0,100 L20,100 L40,70 L60,120 L80,50 L100,100 L130,100 L140,80 L160,30 L180,140 L200,100 L230,100 L250,80 L270,100 L300,100" fill="none" stroke="rgba(255,255,255,0.8)" stroke-width="2"/>
+                    </svg>
+                </div>
+                <div class="graphic-footer">
+                    <h3>В РИТМЕ<br>НОВОСТЕЙ</h3>
+                    <span>↗</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ЛЕНТА НОВОСТЕЙ -->
+        <section class="feed-section">
+            <div class="feed-header">
+                <h2>Лента новостей</h2>
+                <span class="feed-subtitle">ГЛАВНОЕ ЗА НЕДЕЛЮ</span>
+            </div>
+
+            <div class="filters-row">
+                <div class="tabs">
+                    <button class="tab active" data-cat="Все">Все</button>
+                    <button class="tab" data-cat="Технологии">Технологии</button>
+                    <button class="tab" data-cat="Дизайн">Дизайн</button>
+                </div>
+                <select id="sort-select">
+                    <option value="newest">Сначала новые</option>
+                    <option value="oldest">Сначала старые</option>
+                </select>
+            </div>
+
+            <div class="news-grid" id="news-grid">
+                <!-- Карточки рендерятся через JS -->
+            </div>
+
+            <!-- Пустое состояние -->
+            <div class="empty-state" id="empty-state" style="display: none;">
+                <div class="empty-icon">🔍</div>
+                <h3>Ничего не найдено</h3>
+                <p>Попробуйте изменить запрос или сбросить фильтры.</p>
+                <button class="btn btn-primary" onclick="resetFilters()">Сбросить фильтры</button>
+            </div>
+        </section>
+
+        <!-- БАННЕР API -->
+        <section class="api-banner">
+            <div class="api-banner-content">
+                <div class="api-icon">🔑</div>
+                <div>
+                    <h3>Подключи API-ключ для получения свежих новостей</h3>
+                    <p>Добавьте ключ, чтобы обновлять ленту из новостного источника.</p>
+                </div>
+            </div>
+            <button class="btn btn-primary" onclick="document.getElementById('settings-btn').click()">Настроить API ↗</button>
+        </section>
+    </main>
+
+    <!-- ФУТЕР -->
+    <footer>
+        <div class="container footer-inner">
+            <div class="footer-info">
+                <div class="logo">
+                    <div class="logo-icon">~</div>
+                    Pulse
+                </div>
+                <p>© 2026 Pulse. Новости в своём ритме.</p>
+            </div>
+            <div class="socials">
+                <a href="#">✈️</a>
+                <a href="#">🐙</a>
+                <a href="#">📡</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- МОДАЛКА: НАСТРОЙКИ API -->
+    <div class="modal-overlay" id="settings-modal">
+        <div class="modal">
+            <button class="close-btn" onclick="closeModal('settings-modal')">×</button>
+            <div class="modal-icon">🔑</div>
+            <h2>Настройки API</h2>
+            <p>Подключите NewsAPI, чтобы получать свежие новости.</p>
+            
+            <div class="form-group">
+                <label>API-ключ</label>
+                <div class="password-wrapper">
+                    <input type="password" id="api-key-input" placeholder="Вставьте ваш API-ключ">
+                    <button class="btn-outline" id="toggle-password">Показать</button>
+                </div>
+                <a href="https://newsapi.org" target="_blank" class="link">Где взять ключ: newsapi.org ↗</a>
+            </div>
+
+            <div class="status-box" id="api-status" style="display: none;"></div>
+
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="closeModal('settings-modal')">Отмена</button>
+                <button class="btn btn-primary" id="save-api-btn">Сохранить</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- МОДАЛКА: ЧТЕНИЕ СТАТЬИ -->
+    <div class="modal-overlay" id="article-modal">
+        <div class="modal article-modal">
+            <div class="article-header">
+                <button class="btn btn-outline" onclick="closeModal('article-modal')">← К ленте</button>
+                <button class="icon-btn bookmark-btn" id="article-bookmark">🔖</button>
+            </div>
+            <div class="article-content">
+                <span class="badge" id="article-cat">Технологии</span>
+                <h1 id="article-title">Заголовок статьи</h1>
+                <p class="article-meta" id="article-meta">Источник · Дата · Время чтения</p>
+                <img id="article-img" src="" alt="Обложка">
+                <p class="article-lead" id="article-lead"></p>
+                <p id="article-body"></p>
+                <div class="article-footer">
+                    <span>Источник: <span id="article-source">Pulse</span></span>
+                    <a href="#" class="btn btn-primary" id="article-link" target="_blank">Читать в источнике ↗</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
