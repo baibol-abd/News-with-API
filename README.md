@@ -4,6 +4,7 @@
 
 🔗 **Презентация проекта:** [Google Slides](https://docs.google.com/presentation/d/1CZaOLRMibib0ljfG8fn6ClH47V9jHLUBF3hSTR17Pls/edit?usp=sharing)
 🔗 **Макет FIGMA:** [FIGMA](https://www.figma.com/design/GJ6hdxZbJdBg2X1K5fqCXE/NEWS?node-id=0-1&t=fF7ggF8nDcWrDsez-1)
+🔗 **Link to Site:** [SITE](https://baibol-abd.github.io/News-with-API/)
 
 ---
 
